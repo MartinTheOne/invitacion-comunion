@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primera Comunión de Xiomara</title>
+<meta property="og:title" content="Primera Comunión de Xiomara">
+<meta property="og:description" content="Te invito a compartir conmigo este día tan especial">
+<meta property="og:image" content="img/fondo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --papel:#fffdf9; --oro:#b99a66; --texto:#5f5a50; --salvia:#8fa58a; --salvia-osc:#6f8a6b; --rosa:#f7dfe3; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:#eef2ec; font-family:'Montserrat',sans-serif; color:var(--texto); }
+  .hoja { width:min(100%,460px); min-height:100vh; margin:0 auto; padding:14px; background:var(--papel); box-shadow:0 0 40px rgba(120,140,115,.22); }
+  .marco { position:relative; min-height:calc(100vh - 28px); padding:44px 22px 0; text-align:center; border:1px solid var(--oro); outline:1px solid rgba(185,154,102,.45); outline-offset:-7px; overflow:hidden; }
+  .sobre { font-size:11px; letter-spacing:.42em; text-transform:uppercase; color:var(--salvia-osc); font-weight:600; }
+  .medallon { position:relative; width:58%; aspect-ratio:1; margin:26px auto 0; border-radius:50%;
+              background:radial-gradient(circle at 35% 30%, #fdeef0, var(--rosa) 75%); box-shadow:0 0 0 5px var(--papel), 0 0 0 6px var(--oro); }
+  .medallon .recorte { position:absolute; inset:0; border-radius:50%; overflow:hidden; }
+  .medallon img { position:absolute; left:50%; top:7%; width:92%; transform:translateX(-50%); }
+  .nombre { font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500; font-size:58px; line-height:1; color:#7a6a52; margin-top:28px; }
+  .apellido { font-size:12px; letter-spacing:.4em; text-transform:uppercase; margin-top:10px; color:var(--oro); font-weight:600; }
+  .frase { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:19px; line-height:1.4; margin:20px auto 0; max-width:290px; }
+  .hojita { display:block; width:60px; margin:20px auto; color:var(--salvia); }
+  .fechas { display:grid; grid-template-columns:1fr 1px 1fr; gap:14px; align-items:start; }
+  .fechas::before { content:""; grid-column:2; grid-row:1; background:var(--oro); opacity:.5; align-self:stretch; }
+  .evento:first-child { grid-column:1; } .evento:last-child { grid-column:3; }
+  .evento h2 { font-size:10.5px; letter-spacing:.3em; text-transform:uppercase; color:var(--salvia-osc); font-weight:600; }
+  .evento .dia { font-family:'Cormorant Garamond',serif; font-size:60px; line-height:1; color:#7a6a52; margin-top:6px; }
+  .evento .mes { font-size:11px; letter-spacing:.28em; text-transform:uppercase; font-weight:600; color:var(--oro); }
+  .evento .detalle { font-size:13px; line-height:1.5; margin-top:10px; }
+  .evento .detalle b { font-weight:600; }
+  .confirmar { margin-top:28px; font-size:13.5px; line-height:1.6; }
+  .confirmar b { color:var(--salvia-osc); font-weight:600; }
+  .botones { display:grid; gap:10px; margin-top:16px; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:9px; padding:14px 18px; border-radius:6px; text-decoration:none;
+         font-size:12.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; transition:transform .15s; }
+  .btn:active { transform:scale(.97); }
+  .btn svg { width:18px; height:18px; flex:none; }
+  .btn-wa { background:var(--salvia); color:#fff; box-shadow:0 6px 16px rgba(111,138,107,.3); }
+  .btn-mapa { border:1px solid var(--oro); color:#9a7d4c; }
+  .caliz { display:block; width:56%; margin:18px auto 0; mix-blend-mode:multiply;
+           -webkit-mask-image:radial-gradient(closest-side, #000 68%, transparent 100%); mask-image:radial-gradient(closest-side, #000 68%, transparent 100%); }
+  .marco > * { animation:aparecer 1s ease both; }
+  @keyframes aparecer { from { opacity:0; } }
+  @media (prefers-reduced-motion:reduce) { .marco > * { animation:none; } }
+</style>
+</head>
+<body>
+<main class="hoja">
+  <div class="marco">
+    <p class="sobre">Mi Primera Comunión</p>
+    <div class="medallon"><div class="recorte"><img src="img/nina.webp" alt="Niña rezando con su rosario"></div></div>
+    <h1 class="nombre">Xiomara</h1>
+    <p class="apellido">González Navarro</p>
+    <p class="frase">Con mucha alegría te invito a compartir conmigo este día tan especial</p>
+
+    <svg class="hojita" viewBox="0 0 60 14" fill="none" stroke="currentColor" stroke-width="1.200" stroke-linecap="round"><path d="M2 7h20M38 7h20"/><path d="M30 2c3 2 3 8 0 10-3-2-3-8 0-10Z" fill="currentColor" fill-opacity=".25"/></svg>
+
+    <div class="fechas">
+      <section class="evento">
+        <h2>Misa</h2>
+        <p class="dia">08</p>
+        <p class="mes">Diciembre</p>
+        <p class="detalle"><b>Martes · 20:00 hs</b><br>Capilla Ntra. Sra. del Valle</p>
+      </section>
+      <section class="evento">
+        <h2>Celebración</h2>
+        <p class="dia">20</p>
+        <p class="mes">Diciembre</p>
+        <p class="detalle"><b>Domingo</b><br>Salón Valentina<br>Delfín Gallo</p>
+      </section>
+    </div>
+
+    <p class="confirmar">Por favor, confirmá tu asistencia<br>hasta el <b>10 de diciembre</b></p>
+    <div class="botones">
+      <a class="btn btn-wa" href="https://wa.me/5493813457907?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20a%20la%20Primera%20Comuni%C3%B3n%20de%20Xiomara%20%F0%9F%A4%8D" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 20.500l1.300-4.300A8.500 8.500 0 1 1 8 19.400l-4.500 1.100Z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.9-1.700-2-1-.9.9c-1-.5-1.800-1.300-2.300-2.300l.9-.9-1-2L9 8.500Z" fill="currentColor" stroke="none"/></svg>
+        Confirmar por WhatsApp
+      </a>
+      <a class="btn btn-mapa" href="https://maps.app.goo.gl/tdUokfX4LtF3VXL78?g_st=ic" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg>
+        Cómo llegar al salón
+      </a>
+    </div>
+    <img class="caliz" src="img/caliz.jpg" alt="">
+  </div>
+</main>
+</body>
+</html>
