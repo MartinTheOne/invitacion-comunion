@@ -3,26 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Modelos de invitación · Comunión de Xiomara</title>
+<title>Primera Comunión de Xiomara</title>
+<meta property="og:title" content="Primera Comunión de Xiomara">
+<meta property="og:description" content="Te invito a compartir conmigo este día tan especial">
+<meta property="og:image" content="img/fondo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  :root { --crema:#fdf8f3; --oro:#c2a06b; --texto:#75605a; --rosa:#f6d9de; --rosa-osc:#d88fa2; }
   * { box-sizing:border-box; margin:0; }
-  body { font-family:system-ui,sans-serif; background:#faf3f1; color:#6b5548; padding:32px 16px 48px; text-align:center; }
-  h1 { font-weight:600; font-size:22px; }
-  p.sub { margin-top:6px; font-size:14px; opacity:.8; }
-  .grilla { display:flex; flex-wrap:wrap; justify-content:center; gap:32px; margin-top:28px; }
-  .modelo h2 { font-size:15px; font-weight:600; margin-bottom:10px; }
-  .tel { width:273px; height:560px; border-radius:26px; overflow:hidden; border:6px solid #fff; box-shadow:0 12px 30px rgba(150,100,110,.25); background:#fff; }
-  .tel iframe { width:390px; height:800px; border:0; transform:scale(.67); transform-origin:0 0; }
-  .modelo a { display:inline-block; margin-top:14px; padding:10px 22px; border-radius:999px; background:#d98ca0; color:#fff; text-decoration:none; font-size:14px; font-weight:600; }
+  body { background:#f7e6e9; font-family:'Quicksand',sans-serif; color:var(--texto); }
+  .hoja { position:relative; overflow:hidden; width:min(100%,460px); min-height:100vh; margin:0 auto; padding:44px 26px 40px; text-align:center;
+          background:
+            radial-gradient(60% 26% at 0% 30%, rgba(246,201,210,.55), transparent 70%),
+            radial-gradient(55% 22% at 100% 72%, rgba(246,201,210,.5), transparent 70%),
+            radial-gradient(70% 18% at 30% 100%, rgba(246,201,210,.55), transparent 70%),
+            var(--crema);
+          box-shadow:0 0 40px rgba(190,130,145,.25); }
+  .flor { position:absolute; mix-blend-mode:multiply; pointer-events:none; }
+  .flor.rosa { top:0; right:0; width:46%; -webkit-mask-image:radial-gradient(farthest-side at 100% 0, #000 62%, transparent 100%); mask-image:radial-gradient(farthest-side at 100% 0, #000 62%, transparent 100%); }
+  .flor.rama { top:0; left:0; width:48%;
+    -webkit-mask-image:linear-gradient(to right,#000 55%,transparent 95%),linear-gradient(to bottom,#000 45%,transparent 92%); -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right,#000 55%,transparent 95%),linear-gradient(to bottom,#000 45%,transparent 92%); mask-composite:intersect; }
+  .contenido { position:relative; }
+  .sobre { margin-top:64px; font-size:12px; letter-spacing:.38em; text-transform:uppercase; color:var(--oro); font-weight:600; }
+  .arco { position:relative; width:64%; aspect-ratio:3/3.9; margin:22px auto 0; border-radius:999px 999px 18px 18px;
+          background:linear-gradient(180deg,#fbe3e7 0%,#fdf1ee 70%,#fff 100%); box-shadow:0 0 0 6px var(--crema), 0 0 0 7px var(--oro), 0 18px 40px rgba(216,143,162,.25); }
+  .arco img { position:absolute; left:50%; bottom:-3%; width:104%; transform:translateX(-50%); filter:drop-shadow(0 8px 10px rgba(120,80,60,.18)); }
+  .nombre { font-family:'Parisienne',cursive; font-size:64px; line-height:1; color:var(--rosa-osc); margin-top:34px; font-weight:400; }
+  .apellido { font-size:13px; letter-spacing:.34em; text-transform:uppercase; margin-top:6px; font-weight:500; }
+  .frase { font-size:15px; line-height:1.6; margin:20px auto 0; max-width:290px; }
+  .eventos { display:grid; gap:14px; margin-top:26px; }
+  .evento { background:rgba(255,255,255,.85); border:1px solid #f3dfe2; border-radius:22px; padding:20px 16px 18px; box-shadow:0 8px 22px rgba(216,143,162,.12); }
+  .icono { width:42px; height:42px; margin:0 auto 10px; border-radius:50%; background:var(--rosa); color:var(--rosa-osc); display:grid; place-items:center; }
+  .icono svg { width:20px; height:20px; }
+  .evento h2 { font-size:12px; letter-spacing:.3em; text-transform:uppercase; color:var(--oro); font-weight:600; }
+  .evento .fecha { font-size:18px; font-weight:600; margin-top:6px; }
+  .evento .lugar { font-size:15px; margin-top:2px; }
+  .enlace { display:inline-flex; align-items:center; gap:6px; margin-top:12px; padding:8px 16px; border-radius:999px; border:1.5px solid var(--oro); color:#a3814c;
+            font-size:13px; font-weight:600; text-decoration:none; }
+  .enlace svg { width:15px; height:15px; }
+  .confirmar { margin-top:30px; }
+  .confirmar p { font-size:15px; line-height:1.5; }
+  .confirmar strong { color:var(--rosa-osc); }
+  .btn-wa { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:16px; padding:16px 20px; border-radius:999px; text-decoration:none;
+            background:linear-gradient(135deg,#efb6c3,#d88fa2); color:#fff; font-size:16px; font-weight:600; box-shadow:0 8px 20px rgba(216,143,162,.4); transition:transform .15s; }
+  .btn-wa:active { transform:scale(.97); }
+  .btn-wa svg { width:22px; height:22px; }
+  .cierre { font-family:'Parisienne',cursive; font-size:30px; color:var(--oro); margin-top:30px; }
+  .contenido > * { animation:subir .9s ease both; }
+  .contenido > :nth-child(2) { animation-delay:.1s } .contenido > :nth-child(3) { animation-delay:.2s }
+  .contenido > :nth-child(n+4) { animation-delay:.3s }
+  @keyframes subir { from { opacity:0; transform:translateY(14px); } }
+  @media (prefers-reduced-motion:reduce) { .contenido > * { animation:none; } }
 </style>
 </head>
 <body>
-  <h1>Invitación · Primera Comunión de Xiomara</h1>
-  <p class="sub">Tres modelos para elegir. Se puede desplazar dentro de cada vista previa.</p>
-  <div class="grilla">
-    <div class="modelo"><h2>Modelo 1 · Acuarela clásica</h2><div class="tel"><iframe src="modelo-1.html" title="Modelo 1"></iframe></div><a href="modelo-1.html">Abrir modelo 1</a></div>
-    <div class="modelo"><h2>Modelo 2 · Arco rosa</h2><div class="tel"><iframe src="modelo-2.html" title="Modelo 2"></iframe></div><a href="modelo-2.html">Abrir modelo 2</a></div>
-    <div class="modelo"><h2>Modelo 3 · Marco dorado y salvia</h2><div class="tel"><iframe src="modelo-3.html" title="Modelo 3"></iframe></div><a href="modelo-3.html">Abrir modelo 3</a></div>
+<main class="hoja">
+  <img class="flor rama" src="img/rama.jpg" alt="">
+  <img class="flor rosa" src="img/rosa.jpg" alt="">
+  <div class="contenido">
+    <p class="sobre">Mi Primera Comunión</p>
+    <div class="arco"><img src="img/nina.webp" alt="Niña rezando con su rosario"></div>
+    <h1 class="nombre">Xiomara</h1>
+    <p class="apellido">González Navarro</p>
+    <p class="frase">Con mucha alegría te invito a compartir conmigo este día tan especial.</p>
+
+    <div class="eventos">
+      <section class="evento">
+        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M6.5 8.5h11"/></svg></div>
+        <h2>Misa</h2>
+        <p class="fecha">Martes 8 de diciembre · 20:00 hs</p>
+        <p class="lugar">Capilla Ntra. Sra. del Valle</p>
+        <p class="lugar">Colombres, Cruz Alta</p>
+      </section>
+      <section class="evento">
+        <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.200 5.600L20 9.200l-4.500 3.800 1.500 5.800L12 15.600 7 18.800l1.500-5.800L4 9.200l5.800-.6L12 3Z"/></svg></div>
+        <h2>Celebración</h2>
+        <p class="fecha">Domingo 20 de diciembre</p>
+        <p class="lugar">Salón Valentina · Delfín Gallo</p>
+        <a class="enlace" href="https://maps.app.goo.gl/tdUokfX4LtF3VXL78?g_st=ic" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg>
+          Cómo llegar
+        </a>
+      </section>
+    </div>
+
+    <section class="confirmar">
+      <p>Confirmá tu asistencia a la celebración<br>hasta el <strong>10 de diciembre</strong></p>
+      <a class="btn-wa" href="https://wa.me/5493813457907?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20a%20la%20Primera%20Comuni%C3%B3n%20de%20Xiomara%20%F0%9F%A4%8D" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 20.500l1.300-4.300A8.500 8.500 0 1 1 8 19.400l-4.500 1.100Z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.9-1.700-2-1-.9.9c-1-.5-1.800-1.300-2.300-2.300l.9-.9-1-2L9 8.500Z" fill="currentColor" stroke="none"/></svg>
+        Confirmar por WhatsApp
+      </a>
+    </section>
+    <p class="cierre">¡Te espero!</p>
   </div>
+</main>
 </body>
 </html>
