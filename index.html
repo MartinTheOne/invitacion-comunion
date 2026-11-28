@@ -57,6 +57,39 @@
   .contenido > :nth-child(n+4) { animation-delay:.3s }
   @keyframes subir { from { opacity:0; transform:translateY(14px); } }
   @media (prefers-reduced-motion:reduce) { .contenido > * { animation:none; } }
+
+  /* Animación al confirmar asistencia */
+  .gracias { position:fixed; inset:0; z-index:20; display:grid; place-items:center; overflow:hidden; text-align:center; cursor:pointer;
+             background:radial-gradient(circle at 50% 42%, #fff 0%, #fdeef1 50%, #f8d3db 100%); opacity:0; visibility:hidden; transition:opacity .45s ease, visibility .45s; }
+  .gracias.ver { opacity:1; visibility:visible; }
+  .gracias .centro { position:relative; width:min(78vw,340px); }
+  .gracias .halo { position:absolute; left:50%; top:38%; width:120%; aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%) scale(.3); opacity:0;
+                   background:radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(255,236,200,.75) 35%, rgba(246,201,210,.35) 60%, transparent 72%); }
+  .gracias .rayos { position:absolute; left:50%; top:38%; width:150%; aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%); opacity:0;
+                    background:repeating-conic-gradient(from 0deg, rgba(255,226,170,.5) 0 5deg, transparent 5deg 20deg);
+                    -webkit-mask-image:radial-gradient(circle, transparent 30%, #000 42%, transparent 70%); mask-image:radial-gradient(circle, transparent 30%, #000 42%, transparent 70%); }
+  .gracias .nina { position:relative; display:block; width:74%; margin:0 auto; opacity:0; filter:drop-shadow(0 14px 18px rgba(150,90,80,.22)); }
+  .gracias .brillo { position:absolute; color:#d9b56f; font-size:22px; opacity:0; }
+  .gracias h2 { position:relative; font-family:'Parisienne',cursive; font-weight:400; font-size:46px; line-height:1.1; color:var(--rosa-osc); margin-top:14px; opacity:0; }
+  .gracias p { position:relative; font-size:15px; margin-top:8px; color:var(--texto); opacity:0; }
+  .gracias .petalo { position:absolute; top:-6vh; width:16px; height:22px; border-radius:80% 0 80% 0; opacity:0; }
+  .gracias.ver .halo { animation:halo 1s cubic-bezier(.2,.8,.3,1) .1s forwards, latir 2.6s ease-in-out 1.100s infinite; }
+  .gracias.ver .rayos { animation:rayos 14s linear infinite, entrar .9s ease .5s forwards; }
+  .gracias.ver .nina { animation:llegar .9s cubic-bezier(.2,1.4,.4,1) .25s forwards, flotar 3.2s ease-in-out 1.150s infinite; }
+  .gracias.ver .brillo { animation:titilar 1.6s ease-in-out infinite; }
+  .gracias.ver h2 { animation:subirTxt .8s ease .9s forwards; }
+  .gracias.ver p { animation:subirTxt .8s ease 1.200s forwards; }
+  .gracias.ver .petalo { animation:caer linear infinite; }
+  @keyframes halo { to { opacity:1; transform:translate(-50%,-50%) scale(1); } }
+  @keyframes latir { 0%,100% { transform:translate(-50%,-50%) scale(1); } 50% { transform:translate(-50%,-50%) scale(1.08); } }
+  @keyframes entrar { to { opacity:1; } }
+  @keyframes rayos { to { transform:translate(-50%,-50%) rotate(360deg); } }
+  @keyframes llegar { from { opacity:0; transform:translateY(40px) scale(.6); } to { opacity:1; transform:none; } }
+  @keyframes flotar { 0%,100% { transform:translateY(0) rotate(0); } 50% { transform:translateY(-10px) rotate(-1.500deg); } }
+  @keyframes titilar { 0%,100% { opacity:0; transform:scale(.4) rotate(0); } 50% { opacity:1; transform:scale(1.150) rotate(45deg); } }
+  @keyframes subirTxt { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+  @keyframes caer { 0% { opacity:0; transform:translate(0,0) rotate(0); } 10% { opacity:.9; } 100% { opacity:0; transform:translate(var(--dx),112vh) rotate(var(--giro)); } }
+  @media (prefers-reduced-motion:reduce) { .gracias.ver * { animation-duration:.01s !important; animation-iteration-count:1 !important; } .gracias .petalo, .gracias .rayos { display:none; } }
 </style>
 </head>
 <body>
@@ -100,5 +133,47 @@
     <p class="cierre">¡Te espero!</p>
   </div>
 </main>
+
+<div class="gracias" id="gracias" aria-hidden="true">
+  <div class="centro">
+    <div class="rayos"></div>
+    <div class="halo"></div>
+    <span class="brillo" style="left:2%;top:10%">✦</span>
+    <span class="brillo" style="right:4%;top:4%;animation-delay:.5s;font-size:16px">✦</span>
+    <span class="brillo" style="right:-2%;top:44%;animation-delay:.9s">✦</span>
+    <span class="brillo" style="left:-3%;top:50%;animation-delay:1.300s;font-size:15px">✦</span>
+    <span class="brillo" style="left:46%;top:-7%;animation-delay:.2s;font-size:18px">✦</span>
+    <img class="nina" src="img/nina.webp" alt="">
+    <h2>¡Gracias por acompañarme!</h2>
+    <p>Te llevo a WhatsApp para confirmar…</p>
+  </div>
+</div>
+<script>
+(function () {
+  var capa = document.getElementById('gracias'), boton = document.querySelector('.btn-wa'), espera;
+  var colores = ['#f7c6d0', '#fbe0e5', '#fff', '#f3b4c2', '#fdf0d5'];
+  for (var i = 0; i < 16; i++) {
+    var p = document.createElement('span');
+    p.className = 'petalo';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.background = colores[i % colores.length];
+    p.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+    p.style.setProperty('--giro', (Math.random() * 540 + 180) + 'deg');
+    p.style.animationDuration = (3.5 + Math.random() * 3) + 's';
+    p.style.animationDelay = (Math.random() * 3) + 's';
+    p.style.scale = String(.6 + Math.random() * .8);
+    capa.appendChild(p);
+  }
+  function cerrar() { clearTimeout(espera); capa.classList.remove('ver'); }
+  boton.addEventListener('click', function (e) {
+    e.preventDefault();
+    capa.classList.add('ver');
+    espera = setTimeout(function () { location.href = boton.href; }, 3200);
+  });
+  capa.addEventListener('click', cerrar);
+  window.addEventListener('pageshow', cerrar);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) setTimeout(cerrar, 600); });
+})();
+</script>
 </body>
 </html>
